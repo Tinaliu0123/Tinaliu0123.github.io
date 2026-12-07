@@ -5,6 +5,7 @@ permalink: /misc/
 description: A few moments I captured that have great energy ☀️
 nav: true
 nav_order: 7
+nav_preview: [h-3a-nav.webp, h-3b-nav.webp]
 footer_updated: November 2026
 _styles: |
   .misc-collage {
@@ -51,6 +52,136 @@ _styles: |
     height: auto;
     display: block;
     border-radius: 0;
+  }
+  .misc-tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 14px;
+    margin-bottom: 18px;
+  }
+  .misc-tools button {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--global-text-color-light);
+    font-family: inherit;
+    font-size: 0.95rem;
+    line-height: 36px;
+    cursor: pointer;
+  }
+  .misc-tools button:hover,
+  .misc-tools .misc-tools__all[aria-pressed="true"] {
+    color: var(--global-text-color);
+  }
+  .misc-tools button:focus {
+    outline: none;
+  }
+  .misc-tools button:focus-visible {
+    outline: 2px solid var(--global-theme-color);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  .misc-tools__tones {
+    display: flex;
+    align-items: center;
+  }
+  .misc-tools .misc-tone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+  }
+  .misc-tone i {
+    width: 24px;
+    height: 7px;
+    border-radius: 4px;
+    background: var(--tone);
+    transition: height 0.3s ease, width 0.3s ease, opacity 0.3s ease;
+  }
+  .misc-tone:hover i {
+    height: 11px;
+  }
+  .misc-tone[aria-pressed="true"] i {
+    width: 30px;
+    height: 14px;
+    border-radius: 5px;
+  }
+  .misc-tools.is-filtered .misc-tone[aria-pressed="false"]:not(:hover) i {
+    opacity: 0.45;
+  }
+  .misc-tools__label {
+    color: var(--global-text-color-light);
+    font-size: 0.95rem;
+  }
+  .misc-tools .misc-tools__focus {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 36px;
+    margin-left: auto;
+  }
+  .misc-tools__focus svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    transition: transform 0.3s ease;
+  }
+  .misc-tools__focus:hover svg {
+    transform: scale(1.15);
+  }
+  .misc-filtered {
+    display: none;
+    position: relative;
+  }
+  .misc-filtered figure {
+    position: absolute;
+    margin: 0;
+  }
+  .misc-filtered img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .misc-collage.is-filtered .misc-filtered {
+    display: block;
+  }
+  .misc-collage.is-filtered .misc-collage__pairs,
+  .misc-collage.is-filtered .misc-collage__triples {
+    display: none;
+  }
+  @media (max-width: 599px) {
+    .misc-tools {
+      flex-wrap: nowrap;
+      gap: 8px;
+    }
+    .misc-tools .misc-tone {
+      width: 34px;
+    }
+    .misc-tools__label,
+    .misc-tools__focus span {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    .misc-tools .misc-tools__focus {
+      justify-content: center;
+      min-width: 36px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .misc-tone i,
+    .misc-tools__focus svg {
+      transition: none;
+    }
   }
   .misc-collage__pairs {
     display: grid;
@@ -103,29 +234,29 @@ _styles: |
 <div class="misc-collage__pairs" aria-label="Matched h pairs">
 
 <div class="misc-collage__pairs-col misc-collage__pairs-col--a">
-<figure><img src="{{ '/assets/img/misc/web/h-3a-1024.webp' | relative_url }}" data-zoom-src="{{ '/assets/img/misc/web/h-3a-2048.webp' | relative_url }}" alt="" loading="lazy" decoding="async"></figure>
-<figure><img src="{{ '/assets/img/misc/web/h-4a-1024.webp' | relative_url }}" data-zoom-src="{{ '/assets/img/misc/web/h-4a-2048.webp' | relative_url }}" alt="" loading="lazy" decoding="async"></figure>
-<figure><img src="{{ '/assets/img/misc/web/h-5a-1024.webp' | relative_url }}" data-zoom-src="{{ '/assets/img/misc/web/h-5a-2048.webp' | relative_url }}" alt="" loading="lazy" decoding="async"></figure>
-<figure><img src="{{ '/assets/img/misc/web/h-6a-1024.webp' | relative_url }}" data-zoom-src="{{ '/assets/img/misc/web/h-6a-2048.webp' | relative_url }}" alt="" loading="lazy" decoding="async"></figure>
-<figure><img src="{{ '/assets/img/misc/web/h-7a-1024.webp' | relative_url }}" data-zoom-src="{{ '/assets/img/misc/web/h-7a-2048.webp' | relative_url }}" alt="" loading="lazy" decoding="async"></figure>
-<figure><img src="{{ '/assets/img/misc/web/h-8a-1024.webp' | relative_url }}" data-zoom-src="{{ '/assets/img/misc/web/h-8a-2048.webp' | relative_url }}" alt="" loading="lazy" decoding="async"></figure>
-<figure><img src="{{ '/assets/img/misc/web/h-9a-1024.webp' | relative_url }}" data-zoom-src="{{ '/assets/img/misc/web/h-9a-2048.webp' | relative_url }}" alt="" loading="lazy" decoding="async"></figure>
-<figure><img src="{{ '/assets/img/misc/web/h-1a-1024.webp' | relative_url }}" data-zoom-src="{{ '/assets/img/misc/web/h-1a-2048.webp' | relative_url }}" alt="" loading="lazy" decoding="async"></figure>
-<figure><img src="{{ '/assets/img/misc/web/h-2a-1024.webp' | relative_url }}" data-zoom-src="{{ '/assets/img/misc/web/h-2a-2048.webp' | relative_url }}" alt="" loading="lazy" decoding="async"></figure>
-<figure><img src="{{ '/assets/img/misc/web/h-10a-1024.webp' | relative_url }}" data-zoom-src="{{ '/assets/img/misc/web/h-10a-2048.webp' | relative_url }}" alt="" loading="lazy" decoding="async"></figure>
+<figure><img data-tones="gold clay" src="{{ '/assets/img/misc/web/h-3a-1024.webp' | relative_url }}" data-zoom-src="{{ '/assets/img/misc/web/h-3a-2048.webp' | relative_url }}" width="1024" height="576" alt="" loading="lazy" decoding="async"></figure>
+<figure><img data-tones="blue" src="{{ '/assets/img/misc/web/h-4a-1024.webp' | relative_url }}" data-zoom-src="{{ '/assets/img/misc/web/h-4a-2048.webp' | relative_url }}" width="1024" height="576" alt="" loading="lazy" decoding="async"></figure>
+<figure><img data-tones="green" src="{{ '/assets/img/misc/web/h-5a-1024.webp' | relative_url }}" data-zoom-src="{{ '/assets/img/misc/web/h-5a-2048.webp' | relative_url }}" width="1024" height="683" alt="" loading="lazy" decoding="async"></figure>
+<figure><img data-tones="blue" src="{{ '/assets/img/misc/web/h-6a-1024.webp' | relative_url }}" data-zoom-src="{{ '/assets/img/misc/web/h-6a-2048.webp' | relative_url }}" width="1024" height="623" alt="" loading="lazy" decoding="async"></figure>
+<figure><img data-tones="clay" src="{{ '/assets/img/misc/web/h-7a-1024.webp' | relative_url }}" data-zoom-src="{{ '/assets/img/misc/web/h-7a-2048.webp' | relative_url }}" width="1024" height="672" alt="" loading="lazy" decoding="async"></figure>
+<figure><img data-tones="green" src="{{ '/assets/img/misc/web/h-8a-1024.webp' | relative_url }}" data-zoom-src="{{ '/assets/img/misc/web/h-8a-2048.webp' | relative_url }}" width="1024" height="683" alt="" loading="lazy" decoding="async"></figure>
+<figure><img data-tones="green" src="{{ '/assets/img/misc/web/h-9a-1024.webp' | relative_url }}" data-zoom-src="{{ '/assets/img/misc/web/h-9a-2048.webp' | relative_url }}" width="1024" height="576" alt="" loading="lazy" decoding="async"></figure>
+<figure><img data-tones="green" src="{{ '/assets/img/misc/web/h-1a-1024.webp' | relative_url }}" data-zoom-src="{{ '/assets/img/misc/web/h-1a-2048.webp' | relative_url }}" width="1024" height="576" alt="" loading="lazy" decoding="async"></figure>
+<figure><img data-tones="gold" src="{{ '/assets/img/misc/web/h-2a-1024.webp' | relative_url }}" data-zoom-src="{{ '/assets/img/misc/web/h-2a-2048.webp' | relative_url }}" width="1024" height="768" alt="" loading="lazy" decoding="async"></figure>
+<figure><img data-tones="violet" src="{{ '/assets/img/misc/web/h-10a-1024.webp' | relative_url }}" data-zoom-src="{{ '/assets/img/misc/web/h-10a-2048.webp' | relative_url }}" width="1024" height="683" alt="" loading="lazy" decoding="async"></figure>
 </div>
 
 <div class="misc-collage__pairs-col misc-collage__pairs-col--b">
-<figure><img src="{{ '/assets/img/misc/web/h-3b-1024.webp' | relative_url }}" data-zoom-src="{{ '/assets/img/misc/web/h-3b-2048.webp' | relative_url }}" alt="" loading="lazy" decoding="async"></figure>
-<figure><img src="{{ '/assets/img/misc/web/h-4b-1024.webp' | relative_url }}" data-zoom-src="{{ '/assets/img/misc/web/h-4b-2048.webp' | relative_url }}" alt="" loading="lazy" decoding="async"></figure>
-<figure><img src="{{ '/assets/img/misc/web/h-5b-1024.webp' | relative_url }}" data-zoom-src="{{ '/assets/img/misc/web/h-5b-2048.webp' | relative_url }}" alt="" loading="lazy" decoding="async"></figure>
-<figure><img src="{{ '/assets/img/misc/web/h-6b-1024.webp' | relative_url }}" data-zoom-src="{{ '/assets/img/misc/web/h-6b-2048.webp' | relative_url }}" alt="" loading="lazy" decoding="async"></figure>
-<figure><img src="{{ '/assets/img/misc/web/h-7b-1024.webp' | relative_url }}" data-zoom-src="{{ '/assets/img/misc/web/h-7b-2048.webp' | relative_url }}" alt="" loading="lazy" decoding="async"></figure>
-<figure><img src="{{ '/assets/img/misc/web/h-8b-1024.webp' | relative_url }}" data-zoom-src="{{ '/assets/img/misc/web/h-8b-2048.webp' | relative_url }}" alt="" loading="lazy" decoding="async"></figure>
-<figure><img src="{{ '/assets/img/misc/web/h-9b-1024.webp' | relative_url }}" data-zoom-src="{{ '/assets/img/misc/web/h-9b-2048.webp' | relative_url }}" alt="" loading="lazy" decoding="async"></figure>
-<figure><img src="{{ '/assets/img/misc/web/h-1b-1024.webp' | relative_url }}" data-zoom-src="{{ '/assets/img/misc/web/h-1b-2048.webp' | relative_url }}" alt="" loading="lazy" decoding="async"></figure>
-<figure><img src="{{ '/assets/img/misc/web/h-2b-1024.webp' | relative_url }}" data-zoom-src="{{ '/assets/img/misc/web/h-2b-2048.webp' | relative_url }}" alt="" loading="lazy" decoding="async"></figure>
-<figure><img src="{{ '/assets/img/misc/web/h-10b-1024.webp' | relative_url }}" data-zoom-src="{{ '/assets/img/misc/web/h-10b-2048.webp' | relative_url }}" alt="" loading="lazy" decoding="async"></figure>
+<figure><img data-tones="blue" src="{{ '/assets/img/misc/web/h-3b-1024.webp' | relative_url }}" data-zoom-src="{{ '/assets/img/misc/web/h-3b-2048.webp' | relative_url }}" width="1024" height="768" alt="" loading="lazy" decoding="async"></figure>
+<figure><img data-tones="blue" src="{{ '/assets/img/misc/web/h-4b-1024.webp' | relative_url }}" data-zoom-src="{{ '/assets/img/misc/web/h-4b-2048.webp' | relative_url }}" width="1024" height="576" alt="" loading="lazy" decoding="async"></figure>
+<figure><img data-tones="gold" src="{{ '/assets/img/misc/web/h-5b-1024.webp' | relative_url }}" data-zoom-src="{{ '/assets/img/misc/web/h-5b-2048.webp' | relative_url }}" width="1024" height="608" alt="" loading="lazy" decoding="async"></figure>
+<figure><img data-tones="violet" src="{{ '/assets/img/misc/web/h-6b-1024.webp' | relative_url }}" data-zoom-src="{{ '/assets/img/misc/web/h-6b-2048.webp' | relative_url }}" width="1024" height="557" alt="" loading="lazy" decoding="async"></figure>
+<figure><img data-tones="gold" src="{{ '/assets/img/misc/web/h-7b-1024.webp' | relative_url }}" data-zoom-src="{{ '/assets/img/misc/web/h-7b-2048.webp' | relative_url }}" width="1024" height="596" alt="" loading="lazy" decoding="async"></figure>
+<figure><img data-tones="green" src="{{ '/assets/img/misc/web/h-8b-1024.webp' | relative_url }}" data-zoom-src="{{ '/assets/img/misc/web/h-8b-2048.webp' | relative_url }}" width="1024" height="673" alt="" loading="lazy" decoding="async"></figure>
+<figure><img data-tones="cream" src="{{ '/assets/img/misc/web/h-9b-1024.webp' | relative_url }}" data-zoom-src="{{ '/assets/img/misc/web/h-9b-2048.webp' | relative_url }}" width="1024" height="645" alt="" loading="lazy" decoding="async"></figure>
+<figure><img data-tones="gold green" src="{{ '/assets/img/misc/web/h-1b-1024.webp' | relative_url }}" data-zoom-src="{{ '/assets/img/misc/web/h-1b-2048.webp' | relative_url }}" width="1024" height="530" alt="" loading="lazy" decoding="async"></figure>
+<figure><img data-tones="blue" src="{{ '/assets/img/misc/web/h-2b-1024.webp' | relative_url }}" data-zoom-src="{{ '/assets/img/misc/web/h-2b-2048.webp' | relative_url }}" width="1024" height="768" alt="" loading="lazy" decoding="async"></figure>
+<figure><img data-tones="violet" src="{{ '/assets/img/misc/web/h-10b-1024.webp' | relative_url }}" data-zoom-src="{{ '/assets/img/misc/web/h-10b-2048.webp' | relative_url }}" width="1024" height="723" alt="" loading="lazy" decoding="async"></figure>
 </div>
 
 </div>
@@ -133,30 +264,30 @@ _styles: |
 <div class="misc-collage__triples" aria-label="Matched v triplets">
 
 <div class="misc-collage__triples-col misc-collage__triples-col--a">
-<figure><img src="{{ '/assets/img/misc/web/v-1a-1024.webp' | relative_url }}" data-zoom-src="{{ '/assets/img/misc/web/v-1a-2048.webp' | relative_url }}" alt="" loading="lazy" decoding="async"></figure>
-<figure><img src="{{ '/assets/img/misc/web/v-2a-1024.webp' | relative_url }}" data-zoom-src="{{ '/assets/img/misc/web/v-2a-2048.webp' | relative_url }}" alt="" loading="lazy" decoding="async"></figure>
-<figure><img src="{{ '/assets/img/misc/web/v-3a-1024.webp' | relative_url }}" data-zoom-src="{{ '/assets/img/misc/web/v-3a-2048.webp' | relative_url }}" alt="" loading="lazy" decoding="async"></figure>
-<figure><img src="{{ '/assets/img/misc/web/v-4a-1024.webp' | relative_url }}" data-zoom-src="{{ '/assets/img/misc/web/v-4a-2048.webp' | relative_url }}" alt="" loading="lazy" decoding="async"></figure>
-<figure><img src="{{ '/assets/img/misc/web/v-5a-1024.webp' | relative_url }}" data-zoom-src="{{ '/assets/img/misc/web/v-5a-2048.webp' | relative_url }}" alt="" loading="lazy" decoding="async"></figure>
-<figure><img src="{{ '/assets/img/misc/web/v-6a-1024.webp' | relative_url }}" data-zoom-src="{{ '/assets/img/misc/web/v-6a-2048.webp' | relative_url }}" alt="" loading="lazy" decoding="async"></figure>
+<figure><img data-tones="clay" src="{{ '/assets/img/misc/web/v-1a-1024.webp' | relative_url }}" data-zoom-src="{{ '/assets/img/misc/web/v-1a-2048.webp' | relative_url }}" width="1024" height="1390" alt="" loading="lazy" decoding="async"></figure>
+<figure><img data-tones="blue" src="{{ '/assets/img/misc/web/v-2a-1024.webp' | relative_url }}" data-zoom-src="{{ '/assets/img/misc/web/v-2a-2048.webp' | relative_url }}" width="1024" height="1764" alt="" loading="lazy" decoding="async"></figure>
+<figure><img data-tones="cream" src="{{ '/assets/img/misc/web/v-3a-1024.webp' | relative_url }}" data-zoom-src="{{ '/assets/img/misc/web/v-3a-2048.webp' | relative_url }}" width="1024" height="1295" alt="" loading="lazy" decoding="async"></figure>
+<figure><img data-tones="blue" src="{{ '/assets/img/misc/web/v-4a-1024.webp' | relative_url }}" data-zoom-src="{{ '/assets/img/misc/web/v-4a-2048.webp' | relative_url }}" width="1024" height="1365" alt="" loading="lazy" decoding="async"></figure>
+<figure><img data-tones="green" src="{{ '/assets/img/misc/web/v-5a-1024.webp' | relative_url }}" data-zoom-src="{{ '/assets/img/misc/web/v-5a-2048.webp' | relative_url }}" width="766" height="843" alt="" loading="lazy" decoding="async"></figure>
+<figure><img data-tones="gold clay" src="{{ '/assets/img/misc/web/v-6a-1024.webp' | relative_url }}" data-zoom-src="{{ '/assets/img/misc/web/v-6a-2048.webp' | relative_url }}" width="1024" height="1226" alt="" loading="lazy" decoding="async"></figure>
 </div>
 
 <div class="misc-collage__triples-col misc-collage__triples-col--b">
-<figure><img src="{{ '/assets/img/misc/web/v-1b-1024.webp' | relative_url }}" data-zoom-src="{{ '/assets/img/misc/web/v-1b-2048.webp' | relative_url }}" alt="" loading="lazy" decoding="async"></figure>
-<figure><img src="{{ '/assets/img/misc/web/v-2b-1024.webp' | relative_url }}" data-zoom-src="{{ '/assets/img/misc/web/v-2b-2048.webp' | relative_url }}" alt="" loading="lazy" decoding="async"></figure>
-<figure><img src="{{ '/assets/img/misc/web/v-3b-1024.webp' | relative_url }}" data-zoom-src="{{ '/assets/img/misc/web/v-3b-2048.webp' | relative_url }}" alt="" loading="lazy" decoding="async"></figure>
-<figure><img src="{{ '/assets/img/misc/web/v-4b-1024.webp' | relative_url }}" data-zoom-src="{{ '/assets/img/misc/web/v-4b-2048.webp' | relative_url }}" alt="" loading="lazy" decoding="async"></figure>
-<figure><img src="{{ '/assets/img/misc/web/v-5b-1024.webp' | relative_url }}" data-zoom-src="{{ '/assets/img/misc/web/v-5b-2048.webp' | relative_url }}" alt="" loading="lazy" decoding="async"></figure>
-<figure><img src="{{ '/assets/img/misc/web/v-6b-1024.webp' | relative_url }}" data-zoom-src="{{ '/assets/img/misc/web/v-6b-2048.webp' | relative_url }}" alt="" loading="lazy" decoding="async"></figure>
+<figure><img data-tones="green" src="{{ '/assets/img/misc/web/v-1b-1024.webp' | relative_url }}" data-zoom-src="{{ '/assets/img/misc/web/v-1b-2048.webp' | relative_url }}" width="1024" height="1365" alt="" loading="lazy" decoding="async"></figure>
+<figure><img data-tones="green" src="{{ '/assets/img/misc/web/v-2b-1024.webp' | relative_url }}" data-zoom-src="{{ '/assets/img/misc/web/v-2b-2048.webp' | relative_url }}" width="1024" height="1820" alt="" loading="lazy" decoding="async"></figure>
+<figure><img data-tones="cream clay" src="{{ '/assets/img/misc/web/v-3b-1024.webp' | relative_url }}" data-zoom-src="{{ '/assets/img/misc/web/v-3b-2048.webp' | relative_url }}" width="1024" height="1024" alt="" loading="lazy" decoding="async"></figure>
+<figure><img data-tones="cream green" src="{{ '/assets/img/misc/web/v-4b-1024.webp' | relative_url }}" data-zoom-src="{{ '/assets/img/misc/web/v-4b-2048.webp' | relative_url }}" width="1024" height="1416" alt="" loading="lazy" decoding="async"></figure>
+<figure><img data-tones="green" src="{{ '/assets/img/misc/web/v-5b-1024.webp' | relative_url }}" data-zoom-src="{{ '/assets/img/misc/web/v-5b-2048.webp' | relative_url }}" width="675" height="1125" alt="" loading="lazy" decoding="async"></figure>
+<figure><img data-tones="gold" src="{{ '/assets/img/misc/web/v-6b-1024.webp' | relative_url }}" data-zoom-src="{{ '/assets/img/misc/web/v-6b-2048.webp' | relative_url }}" width="1024" height="685" alt="" loading="lazy" decoding="async"></figure>
 </div>
 
 <div class="misc-collage__triples-col misc-collage__triples-col--c">
-<figure><img src="{{ '/assets/img/misc/web/v-1c-1024.webp' | relative_url }}" data-zoom-src="{{ '/assets/img/misc/web/v-1c-2048.webp' | relative_url }}" alt="" loading="lazy" decoding="async"></figure>
-<figure><img src="{{ '/assets/img/misc/web/v-2c-1024.webp' | relative_url }}" data-zoom-src="{{ '/assets/img/misc/web/v-2c-2048.webp' | relative_url }}" alt="" loading="lazy" decoding="async"></figure>
-<figure><img src="{{ '/assets/img/misc/web/v-3c-1024.webp' | relative_url }}" data-zoom-src="{{ '/assets/img/misc/web/v-3c-2048.webp' | relative_url }}" alt="" loading="lazy" decoding="async"></figure>
-<figure><img src="{{ '/assets/img/misc/web/v-4c-1024.webp' | relative_url }}" data-zoom-src="{{ '/assets/img/misc/web/v-4c-2048.webp' | relative_url }}" alt="" loading="lazy" decoding="async"></figure>
-<figure><img src="{{ '/assets/img/misc/web/v-5c-1024.webp' | relative_url }}" data-zoom-src="{{ '/assets/img/misc/web/v-5c-2048.webp' | relative_url }}" alt="" loading="lazy" decoding="async"></figure>
-<figure><img src="{{ '/assets/img/misc/web/v-6c-1024.webp' | relative_url }}" data-zoom-src="{{ '/assets/img/misc/web/v-6c-2048.webp' | relative_url }}" alt="" loading="lazy" decoding="async"></figure>
+<figure><img data-tones="green" src="{{ '/assets/img/misc/web/v-1c-1024.webp' | relative_url }}" data-zoom-src="{{ '/assets/img/misc/web/v-1c-2048.webp' | relative_url }}" width="1024" height="1365" alt="" loading="lazy" decoding="async"></figure>
+<figure><img data-tones="gold clay" src="{{ '/assets/img/misc/web/v-2c-1024.webp' | relative_url }}" data-zoom-src="{{ '/assets/img/misc/web/v-2c-2048.webp' | relative_url }}" width="1024" height="1730" alt="" loading="lazy" decoding="async"></figure>
+<figure><img data-tones="violet" src="{{ '/assets/img/misc/web/v-3c-1024.webp' | relative_url }}" data-zoom-src="{{ '/assets/img/misc/web/v-3c-2048.webp' | relative_url }}" width="1024" height="1024" alt="" loading="lazy" decoding="async"></figure>
+<figure><img data-tones="green" src="{{ '/assets/img/misc/web/v-4c-1024.webp' | relative_url }}" data-zoom-src="{{ '/assets/img/misc/web/v-4c-2048.webp' | relative_url }}" width="632" height="843" alt="" loading="lazy" decoding="async"></figure>
+<figure><img data-tones="gold clay" src="{{ '/assets/img/misc/web/v-5c-1024.webp' | relative_url }}" data-zoom-src="{{ '/assets/img/misc/web/v-5c-2048.webp' | relative_url }}" width="905" height="1125" alt="" loading="lazy" decoding="async"></figure>
+<figure><img data-tones="blue" src="{{ '/assets/img/misc/web/v-6c-1024.webp' | relative_url }}" data-zoom-src="{{ '/assets/img/misc/web/v-6c-2048.webp' | relative_url }}" width="1024" height="1365" alt="" loading="lazy" decoding="async"></figure>
 </div>
 
 </div>
@@ -181,6 +312,7 @@ _styles: |
   .mv__bar i { position: absolute; right: 0; top: 2.5px; width: 10px; height: 4px; border-radius: 2px; background: var(--c, currentColor); opacity: var(--mv-dim, 0.5);
     box-shadow: 0 0 0 1px var(--mv-edge, rgba(127, 127, 127, 0.25)); transition: width 0.35s ease, height 0.35s ease, top 0.35s ease, left 0.35s ease, opacity 0.35s ease; }
   .mv__bar.is-cur i { top: 1.5px; width: 22px; height: 6px; border-radius: 3px; opacity: 1; }
+  .mv__bar[hidden] { display: none; }
   .mv__bar:focus { outline: none; }
   .mv__bar:focus-visible i { outline: 2px solid currentColor; outline-offset: 2px; }
   @media (max-width: 599px) {
@@ -223,7 +355,8 @@ _styles: |
     mv.appendChild(strip);
     document.body.appendChild(mv);
     var countEl = mv.querySelector(".mv__count"), closeBtn = mv.querySelector(".mv__close");
-    var cur = -1, shown = null, savedY = 0, busyUntil = 0, colours = {};
+    var opener = null, cur = -1, shown = null, savedY = 0, busyUntil = 0, colours = {};
+    var active = imgs.map(function (g, i) { return i; });
     function avg(img) {
       try {
         var c = document.createElement("canvas"); c.width = c.height = 16;
@@ -295,16 +428,18 @@ _styles: |
       return el;
     }
     function preload(i) {
-      [i - 1, i + 1].forEach(function (k) { var g = imgs[(k + imgs.length) % imgs.length]; new Image().src = g.getAttribute("data-zoom-src"); });
+      var at = active.indexOf(i), n = active.length;
+      [at - 1, at + 1].forEach(function (k) { var g = imgs[active[(k + n) % n]]; new Image().src = g.getAttribute("data-zoom-src"); });
     }
     function setCount(i) {
-      countEl.textContent = pad(i + 1) + " / " + pad(imgs.length);
-      bars.forEach(function (b, k) { b.classList.toggle("is-cur", k === i); if (k === i) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); });
+      countEl.textContent = pad(active.indexOf(i) + 1) + " / " + pad(active.length);
+      bars.forEach(function (b, k) { b.hidden = active.indexOf(k) < 0; b.classList.toggle("is-cur", k === i); if (k === i) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); });
     }
     function shift(axis, k) { return axis === "y" ? "translate(-50%, calc(-50% + " + (k * 12) + "vh))" : "translate(calc(-50% + " + (k * 12) + "vw), -50%)"; }
     function step(delta, axis) {
-      if (cur < 0 || Date.now() < busyUntil) return;
-      var next = (cur + delta + imgs.length) % imgs.length, off = delta > 0 ? 1 : -1;
+      var n = active.length;
+      if (cur < 0 || n < 2 || Date.now() < busyUntil) return;
+      var next = active[(active.indexOf(cur) + delta + n) % n], off = delta > 0 ? 1 : -1;
       busyUntil = Date.now() + SLIDE_MS;
       var incoming = makeImg(next), outgoing = shown;
       incoming.style.opacity = "0"; incoming.style.transform = shift(axis, off);
@@ -316,7 +451,7 @@ _styles: |
       }); });
       setTimeout(function () { if (outgoing && outgoing.parentNode) outgoing.parentNode.removeChild(outgoing); }, SLIDE_MS + 60);
     }
-    function jump(j) { if (cur < 0 || j === cur) return; step(j - cur, window.innerWidth < 600 ? "x" : "y"); }
+    function jump(j) { if (cur < 0 || j === cur) return; step(active.indexOf(j) - active.indexOf(cur), window.innerWidth < 600 ? "x" : "y"); }
     function open(i) {
       cur = i; savedY = window.pageYOffset;
       ["--mv-bg", "--mv-ink", "--mv-edge", "--mv-dim"].forEach(function (p) { mv.style.removeProperty(p); });
@@ -335,6 +470,7 @@ _styles: |
       cur = -1; mv.classList.remove("is-open");
       document.documentElement.classList.remove("mv-lock");
       window.scrollTo(0, savedY);
+      if (opener) { opener.focus({ preventScroll: true }); opener = null; }
     }
     imgs.forEach(function (g, i) {
       g.addEventListener("click", function () { open(i); });
@@ -378,18 +514,140 @@ _styles: |
       swiped = true; setTimeout(function () { swiped = false; }, 400);
       if (Math.abs(dx) > Math.abs(dy)) step(dx < 0 ? 1 : -1, "x"); else step(dy < 0 ? 1 : -1, "y");
     }, { passive: true });
+    var root = document.documentElement, collage = document.querySelector(".misc-collage"), hoverI = -1, pageTint = null;
+    function setTint(pair) {
+      pageTint = pair; root.classList.add("misc-tinting");
+      if (pair) document.body.style.setProperty("--global-bg-color", pair[root.getAttribute("data-theme") === "dark" ? 1 : 0]);
+      else document.body.style.removeProperty("--global-bg-color");
+    }
+    new MutationObserver(function () { if (pageTint) setTint(pageTint); }).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+
+    // Browse by tone. Each photo carries hand-picked tones in data-tones. The
+    // original figures move into a justified, uncropped layout and back, so the
+    // viewer, hover tint and keyboard access keep working on the same elements.
+    var TONES = [
+      { id: "cream", name: "Cream", rgb: [0.83, 0.75, 0.61] }, { id: "gold", name: "Gold", rgb: [0.80, 0.62, 0.22] }, { id: "clay", name: "Clay", rgb: [0.74, 0.39, 0.27] },
+      { id: "green", name: "Green", rgb: [0.42, 0.53, 0.36] }, { id: "blue", name: "Blue", rgb: [0.31, 0.50, 0.71] },
+      { id: "violet", name: "Violet", rgb: [0.53, 0.46, 0.68] }
+    ];
+    var everything = active, toneNow = null, homes = imgs.map(function (g) { return g.closest("figure").parentNode; });
+    var tools = document.createElement("div"), tones = document.createElement("div"), label = document.createElement("span"), filtered = document.createElement("div");
+    tools.className = "misc-tools"; tools.setAttribute("role", "group"); tools.setAttribute("aria-label", "Browse photos by color");
+    tones.className = "misc-tools__tones"; label.className = "misc-tools__label"; label.setAttribute("role", "status"); filtered.className = "misc-filtered";
+    function toolButton(cls, text, then) {
+      var b = document.createElement("button"); b.type = "button"; b.className = cls; b.textContent = text; b.addEventListener("click", then); return b;
+    }
+    var allBtn = toolButton("misc-tools__all", "All", function () { pick(null); });
+    var toneBtns = TONES.map(function (t) {
+      var b = toolButton("misc-tone", "", function () { pick(toneNow === t ? null : t); });
+      b.title = t.name; b.setAttribute("aria-label", t.name);
+      b.style.setProperty("--tone", "rgb(" + t.rgb.map(function (v) { return Math.round(v * 255); }).join(", ") + ")");
+      b.appendChild(document.createElement("i")); tones.appendChild(b); return b;
+    });
+    var focusBtn = toolButton("misc-tools__focus", "", function () { open(active[0]); opener = focusBtn; });
+    // Viewfinder corners around a focus point.
+    focusBtn.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 5V1h4M11 1h4v4M15 11v4h-4M5 15H1v-4"/><circle cx="8" cy="8" r="1.6"/></svg><span>Focus view</span>';
+    // Uncropped layout in which every photo gets about the same area, whether it
+    // is landscape or portrait. A block of up to five photos is split into rows
+    // and columns, each cut has a height of k * width + c, so it fills exactly.
+    var GAP = 10, BLOCK_MAX = 5, TRIES = 120;
+    function ratio(i) { return imgs[i].getAttribute("width") / imgs[i].getAttribute("height"); }
+    function cuts(ids) {
+      if (ids.length === 1) return [{ id: ids[0], k: 1 / ratio(ids[0]), c: 0 }];
+      var out = [];
+      for (var m = 1; m < ids.length; m++) {
+        cuts(ids.slice(0, m)).forEach(function (a) { cuts(ids.slice(m)).forEach(function (b) {
+          var inv = 1 / a.k + 1 / b.k;
+          out.push({ a: a, b: b, down: true, k: a.k + b.k, c: a.c + b.c + GAP });
+          out.push({ a: a, b: b, down: false, k: 1 / inv, c: (a.c / a.k + b.c / b.k - GAP) / inv });
+        }); });
+      }
+      return out;
+    }
+    function place(node, x, y, w, out) {
+      var h = node.k * w + node.c;
+      if (node.id !== undefined) { out.push({ id: node.id, x: x, y: y, w: w, h: h }); return out; }
+      var wa = node.down ? w : (h - node.a.c) / node.a.k;
+      place(node.a, x, y, wa, out);
+      return node.down ? place(node.b, x, y + node.a.k * w + node.a.c + GAP, w, out) : place(node.b, x + wa + GAP, y, w - wa - GAP, out);
+    }
+    function bestBlock(ids, W, target, memo) {
+      var key = ids.join();
+      if (memo[key]) return memo[key];
+      var best = { cost: Infinity };
+      cuts(ids).forEach(function (n) {
+        var boxes = place(n, 0, 0, W, []), cost = 0;
+        boxes.forEach(function (p) { cost += p.w < 40 || p.h < 40 ? 1e3 : Math.pow(Math.log(p.w * p.h / target), 2); });
+        if (cost < best.cost) best = { cost: cost, boxes: boxes, h: n.k * W + n.c };
+      });
+      return (memo[key] = best);
+    }
+    function arrange(ids, W, target, memo) {
+      var best = [{ cost: 0 }];
+      for (var e = 1; e <= ids.length; e++) {
+        best[e] = { cost: Infinity };
+        for (var s = Math.max(0, e - BLOCK_MAX); s < e; s++) {
+          var b = bestBlock(ids.slice(s, e), W, target, memo);
+          if (best[s].cost + b.cost < best[e].cost) best[e] = { cost: best[s].cost + b.cost, from: s, block: b };
+        }
+      }
+      return best;
+    }
+    function shuffled(ids, seed) {
+      var a = ids.slice();
+      for (var i = a.length - 1; i > 0; i--) { seed = (seed * 1103515245 + 12345) % 2147483648; var j = seed % (i + 1), x = a[i]; a[i] = a[j]; a[j] = x; }
+      return a;
+    }
+    function layout(reorder) {
+      if (!toneNow) return;
+      var W = filtered.clientWidth, count = active.length, order, best = null, memo = {};
+      var target = W * W * (W < 600 ? 0.18 : 0.2);
+      for (var n = 0; n <= (reorder === true ? TRIES : 0); n++) {
+        var ids = n ? shuffled(active, n) : active, b = arrange(ids, W, target, memo);
+        if (!best || b[count].cost < best[count].cost) { best = b; order = ids; }
+      }
+      active = order;
+      var blocks = [], y = 0;
+      for (var end = order.length; end > 0; end = best[end].from) blocks.unshift(best[end].block);
+      blocks.forEach(function (b) {
+        b.boxes.forEach(function (p) {
+          var style = imgs[p.id].closest("figure").style;
+          style.left = p.x + "px"; style.top = y + p.y + "px"; style.width = p.w + "px";
+        });
+        y += b.h + GAP;
+      });
+      filtered.style.height = y - GAP + "px";
+    }
+    window.addEventListener("resize", function () { layout(false); });
+    function pick(t) {
+      toneNow = t;
+      active = t ? everything.filter(function (i) { return (imgs[i].getAttribute("data-tones") || "").split(" ").indexOf(t.id) >= 0; }) : everything;
+      imgs.forEach(function (g, i) { var fig = g.closest("figure"); fig.removeAttribute("style"); homes[i].appendChild(fig); });
+      collage.classList.toggle("is-filtered", !!t); tools.classList.toggle("is-filtered", !!t);
+      layout(true);
+      if (t) active.forEach(function (i) { filtered.appendChild(imgs[i].closest("figure")); });
+      active.forEach(function (i) { strip.appendChild(bars[i]); });
+      allBtn.setAttribute("aria-pressed", String(!t));
+      toneBtns.forEach(function (b, k) { b.setAttribute("aria-pressed", String(TONES[k] === t)); });
+      label.textContent = t ? t.name : "";
+      setTint(t ? tone(t.rgb).tint : null);
+      if (t && !reduce && filtered.animate) filtered.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 450, easing: "ease-out" });
+    }
+    tools.appendChild(allBtn); tools.appendChild(tones); tools.appendChild(label); tools.appendChild(focusBtn);
+    collage.insertBefore(filtered, collage.firstChild); collage.insertBefore(tools, filtered);
+    pick(null);
+
     if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-      var hoverI = -1, collage = document.querySelector(".misc-collage");
       imgs.forEach(function (g, i) {
         g.addEventListener("mouseenter", function () {
-          hoverI = i; document.documentElement.classList.add("misc-tinting");
+          hoverI = i;
           colourFor(i, function (t) {
             if (!t || hoverI !== i) return;
-            document.body.style.setProperty("--global-bg-color", t.tint[document.documentElement.getAttribute("data-theme") === "dark" ? 1 : 0]);
+            setTint(t.tint);
           });
         });
       });
-      if (collage) collage.addEventListener("mouseleave", function () { hoverI = -1; document.body.style.removeProperty("--global-bg-color"); });
+      collage.addEventListener("mouseleave", function () { hoverI = -1; setTint(toneNow ? tone(toneNow.rgb).tint : null); });
     }
     window.addEventListener("resize", function () {
       if (cur < 0 || !shown) return; var b = box(imgs[cur]); shown.style.width = b.w + "px"; shown.style.height = b.h + "px";

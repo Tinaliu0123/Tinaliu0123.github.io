@@ -1,0 +1,123 @@
+/*******************************************************************************
+ * Filmstrip under a nav link with `nav_preview` photos, uncovered from left to
+ * right on hover. Pointer devices with room for it only, it never takes a click.
+ ******************************************************************************/
+
+.nav-preview {
+  display: none;
+}
+
+@media (min-width: 768px) and (hover: hover) and (pointer: fine) {
+  .navbar .has-nav-preview {
+    position: relative;
+  }
+
+  .nav-preview {
+    position: absolute;
+    top: calc(100% + 5px);
+    right: -12px;
+    z-index: 110;
+    display: flex;
+    gap: 3px;
+    width: 160px;
+    height: 52px;
+    padding: 8px 5px;
+    border-radius: 2px;
+    background: #1e2122;
+    pointer-events: none;
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+    transition:
+      clip-path 0.26s cubic-bezier(0.2, 0.7, 0.2, 1),
+      opacity 0.18s ease;
+
+    // Sprocket holes.
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      left: 5px;
+      right: 5px;
+      height: 3px;
+      background: repeating-linear-gradient(90deg, #cfcec3 0 3px, transparent 3px 10px);
+      opacity: 0.76;
+    }
+
+    &::before {
+      top: 2px;
+    }
+
+    &::after {
+      bottom: 2px;
+    }
+
+    img {
+      flex: 1;
+      min-width: 0;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  .has-nav-preview:hover .nav-preview,
+  .has-nav-preview:focus-within .nav-preview {
+    opacity: 1;
+    clip-path: inset(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-preview {
+    transition: none !important;
+  }
+}
+
+/*******************************************************************************
+ * Phones: the portrait sits beside the name, so the bio starts on first screen.
+ ******************************************************************************/
+
+@media (max-width: 575.98px) {
+  .post:has(> article > .profile) {
+    position: relative;
+
+    > .post-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 1.25rem;
+
+      // Holds the portrait's height: 45% wide at 2272 x 2399.
+      &::before {
+        content: "";
+        padding-top: 47.52%;
+      }
+
+      .post-title {
+        max-width: 50%;
+        margin: 0;
+        text-wrap: balance;
+
+        &,
+        .font-weight-bold {
+          font-size: clamp(1.6rem, 8.4vw, 2.125rem);
+        }
+      }
+
+      .desc {
+        display: none;
+      }
+    }
+
+    > article > .profile {
+      position: absolute;
+      top: 0;
+      right: 0;
+      float: none !important;
+      width: 45%;
+      margin: 0;
+
+      figure {
+        margin: 0;
+      }
+    }
+  }
+}
