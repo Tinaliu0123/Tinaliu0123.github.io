@@ -1243,6 +1243,40 @@ nav[data-toggle="toc"] {
   }
 }
 
+// Video thumbnails get the same overlay as zoomed images (assets/js/video-zoom.js).
+.video-zoom-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  opacity: 0;
+  cursor: zoom-out;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  transform: translateZ(0);
+  transition: opacity 0.2s ease;
+}
+
+.video-zoom-video {
+  position: fixed;
+  z-index: 1101;
+  transform-origin: 0 0;
+  border-radius: 0.25rem;
+  cursor: zoom-out;
+  transition: transform 0.2s cubic-bezier(0.2, 0, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .video-zoom-overlay {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    transition: opacity 0.15s ease;
+  }
+
+  .video-zoom-video {
+    transition: transform 0.15s cubic-bezier(0.2, 0, 0.2, 1);
+  }
+}
+
 #toc-sidebar {
   z-index: 1;
 }

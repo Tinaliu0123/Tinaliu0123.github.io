@@ -337,6 +337,7 @@ filtered_bibtex_keywords:
     show_all_authors,
     poster,
     preview,
+    preview_video,
     selected,
     slides,
     supp,

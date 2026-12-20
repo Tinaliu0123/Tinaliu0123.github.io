@@ -25,7 +25,27 @@
           <abbr class="badge rounded">{{ entry.abbr }}</abbr>
         {% endif %}
       {% endif %}
-      {% if entry.preview %}
+      {% if entry.preview_video %}
+        {% comment %}
+          preview_video={name.mp4} expects name.mp4 + name.jpg (thumbnail and poster) and
+          name_full.mp4 + name_full.jpg (the larger copy opened by video-zoom.js) in
+          assets/video/publication_preview/.
+        {% endcomment %}
+        {% assign video_base = entry.preview_video | remove: '.mp4' | prepend: '/assets/video/publication_preview/' %}
+        <video
+          class="preview z-depth-1 rounded"
+          src="{{ video_base | append: '.mp4' | relative_url }}"
+          poster="{{ video_base | append: '.jpg' | relative_url }}"
+          data-zoom-src="{{ video_base | append: '_full.mp4' | relative_url }}"
+          data-zoom-poster="{{ video_base | append: '_full.jpg' | relative_url }}"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          aria-label="{{ entry.title }}"
+        ></video>
+      {% elsif entry.preview %}
         {% if entry.preview contains '://' %}
           <img class="preview z-depth-1 rounded" src="{{ entry.preview }}">
         {% else %}

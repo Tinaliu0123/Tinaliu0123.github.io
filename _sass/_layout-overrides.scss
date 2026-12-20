@@ -120,6 +120,49 @@ body:has(.post article) footer.sticky-bottom {
     }
   }
 
+  // Centre the text column against the thumbnail when the thumbnail is taller.
+  li > .row {
+    align-items: center;
+  }
+
+  // 576-767px: the fixed 330px preview column would squeeze the text to ~270px
+  // and leave the thumbnail floating beside a tall paragraph; stack instead.
+  @media (min-width: 576px) and (max-width: 767.98px) {
+    li > .row > .col-sm-4.abbr,
+    li > .row > .col-sm-8 {
+      flex: 0 0 100%;
+      max-width: 100%;
+    }
+
+    li > .row > .col-sm-4.abbr {
+      max-width: 480px;
+    }
+
+    li > .row > .col-sm-8 {
+      margin-top: 0.75rem;
+    }
+  }
+
+  // Video thumbnails (preview_video in papers.bib) take the figure's place.
+  li video.preview {
+    display: block;
+    width: 100%;
+    height: auto;
+    cursor: zoom-in;
+  }
+
+  @media (max-width: 575.98px) {
+    li video.preview {
+      margin-bottom: 1rem;
+    }
+  }
+
+  // sv.png has no whitespace above its content, unlike the other previews,
+  // so it needs extra room under the venue badge.
+  li .abbr img.preview[src$="/sv.png"] {
+    margin-top: 14px;
+  }
+
   li .preview.rounded {
     border-radius: $radius-preview !important;
   }
