@@ -117,7 +117,14 @@
                     {% unless page.url contains parent_link %}
                       <span class="nav-preview" aria-hidden="true">
                         {% for photo in p.nav_preview %}
-                          <img src="{{ photo | prepend: '/assets/img/misc/web/' | relative_url }}" alt="" width="224" height="108" loading="lazy" decoding="async">
+                          <img
+                            src="{{ photo | prepend: '/assets/img/misc/web/' | relative_url }}"
+                            alt=""
+                            width="224"
+                            height="108"
+                            loading="lazy"
+                            decoding="async"
+                          >
                         {% endfor %}
                       </span>
                     {% endunless %}
